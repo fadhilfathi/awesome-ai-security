@@ -1,0 +1,29 @@
+id: ollama-pull-manifest-array-index-dos
+title: "Ollama server DoS via malformed manifest array index in /api/pull"
+tier: 2
+attack_class: DENIAL_OF_SERVICE
+target: "Ollama server version 0.5.11 (/api/pull endpoint)"
+date: "2025-05-16"
+summary: >-
+  CVE-2025-1975 documents an improper array-index validation flaw in Ollama
+  server version 0.5.11 when pulling models through the /api/pull endpoint.
+  By customizing manifest contents and spoofing a model registry service
+  during download, a remote user can trigger an out-of-bounds array index
+  access that crashes the Ollama server process.
+impact: >-
+  A malicious user can crash the Ollama server and deny inference service to
+  legitimate clients without obtaining code execution, credentials, or stored
+  data. Class choice: DENIAL_OF_SERVICE because the CVE record describes server
+  unavailability as the sole outcome with no attacker capability gained beyond
+  crashing the process.
+mitigation: >-
+  Restrict /api/pull requests to trusted model registries, prevent untrusted
+  users from supplying arbitrary registry URLs, and upgrade Ollama past
+  version 0.5.11.
+sources:
+  - url: https://cveawg.mitre.org/api/cve/CVE-2025-1975
+    kind: primary
+    title: "CVE-2025-1975 record: Improper Validation of Array Index in ollama/ollama"
+cve:
+  - CVE-2025-1975
+last_verified: "2026-12-09"

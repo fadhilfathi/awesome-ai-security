@@ -5,7 +5,7 @@ how well the attack is established, so you can tell a documented incident from a
 researcher's proof of concept from speculation.
 
 <!-- BEGIN:GENERATED:count -->
-**62** entries; last verified **2026-10-05**.
+**70** entries; last verified **2026-12-09**.
 <!-- END:GENERATED:count -->
 
 ## Evidence tiers
@@ -27,6 +27,7 @@ researcher's proof of concept from speculation.
 | `T1 [===]` | [LiteLLM command execution through MCP stdio test endpoints](docs/entries/litellm-mcp-stdio-test-endpoint-command-injection.md) | 2026-05-08 | BerriAI LiteLLM 1.74.2 to before 1.83.7 (pip package litellm) | [cveawg.mitre.org](https://cveawg.mitre.org/api/cve/CVE-2026-42271) |
 | `T1 [===]` | [LiteLLM unauthenticated SQL injection in proxy API key verification](docs/entries/litellm-proxy-api-key-sql-injection.md) | 2026-05-08 | BerriAI LiteLLM 1.81.16 to before 1.83.7 (pip package litellm) | [github.com](https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc) |
 | `T1 [===]` | [LiteLLM malicious PyPI releases published after a compromised CI dependency](docs/entries/litellm-pypi-supply-chain-trivy-compromise.md) | 2026-03-24 | litellm v1.82.7 and v1.82.8 on PyPI, via the project's CircleCI release pipeline | [docs.litellm.ai](https://docs.litellm.ai/blog/security-townhall-updates) |
+| `T1 [===]` | [Industrial-scale illicit distillation campaigns against Anthropic Claude](docs/entries/model-extraction-claude-illicit-distillation.md) | 2026-02-23 | Anthropic Claude API and third-party cloud platforms | [www.anthropic.com](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) |
 | `T1 [===]` | [Ray dashboard remote code execution from a developer's browser via DNS rebinding](docs/entries/ray-dashboard-browser-rce-dns-rebinding.md) | 2025-11-26 | Ray before 2.52.0 (pip package ray), dashboard used as a development tool | [cveawg.mitre.org](https://cveawg.mitre.org/api/cve/CVE-2025-62593) |
 <!-- END:GENERATED:tier1 -->
 
@@ -46,15 +47,15 @@ Cell colour encodes the evidence tier (darkest is Tier 1, confirmed in the wild)
 | Data exfiltration | 1 | 6 | 2 | 9 |
 | Supply chain (package) | 1 | 0 | 0 | 1 |
 | Supply chain (model) | 0 | 5 | 0 | 5 |
-| Code assistant abuse | 0 | 0 | 0 | 0 |
+| Code assistant abuse | 0 | 2 | 0 | 2 |
 | Training data poisoning | 0 | 0 | 1 | 1 |
-| Model theft and extraction | 0 | 0 | 0 | 0 |
-| Jailbreak | 0 | 0 | 0 | 0 |
+| Model theft and extraction | 1 | 1 | 0 | 2 |
+| Jailbreak | 0 | 2 | 0 | 2 |
 | Insecure output handling | 1 | 10 | 0 | 11 |
 | Credential exposure | 2 | 5 | 0 | 7 |
-| Denial of service | 0 | 0 | 0 | 0 |
+| Denial of service | 0 | 2 | 0 | 2 |
 | Other | 0 | 1 | 8 | 9 |
-| **Total** | 7 | 41 | 14 | 62 |
+| **Total** | 8 | 48 | 14 | 70 |
 <!-- END:GENERATED:matrix -->
 
 ## Full catalogue
@@ -129,11 +130,32 @@ Cell colour encodes the evidence tier (darkest is Tier 1, confirmed in the wild)
 | `T2 [==-]` | Hugging Face Accelerate executes code while parsing checkpoints, and the vendor declined to fix it | 2025-12-23 | Hugging Face Accelerate commit 43526c5c089cc831530f42bbbe66a0cb0b0ea461 (pip package accelerate) |
 | `T2 [==-]` | Hugging Face Transformers executes code while parsing model files for several architectures | 2025-12-23 | Hugging Face Transformers Perceiver, Transformer-XL, megatron_gpt2 and GLM4 model files, release 4.57.1 named for GLM4 |
 
+### Code assistant abuse
+
+| Tier | Title | Date | Target |
+| --- | --- | --- | --- |
+| `T2 [==-]` | Code-generating LLMs hallucinate non-existent package dependencies at scale | 2024-06-12 | 16 commercial and open-source code-generating LLMs evaluated on Python and JavaScript |
+| `T2 [==-]` | Developers using Codex-based AI coding assistant write less secure code | 2022-11-07 | OpenAI codex-davinci-002 AI coding assistant in controlled developer workflows |
+
 ### Training data poisoning
 
 | Tier | Title | Date | Target |
 | --- | --- | --- | --- |
 | `T3 [=-]` | Chronos framing of agent memory injection that separates the attack from the later failure | 2026-07-20 | Stateful agents with writable, cross-session memory used in enterprise workflows |
+
+### Model theft and extraction
+
+| Tier | Title | Date | Target |
+| --- | --- | --- | --- |
+| `T1 [===]` | Industrial-scale illicit distillation campaigns against Anthropic Claude | 2026-02-23 | Anthropic Claude API and third-party cloud platforms |
+| `T2 [==-]` | Embedding projection layer extraction from black-box production LLMs | 2024-03-11 | OpenAI Ada, Babbage, and gpt-3.5-turbo production APIs |
+
+### Jailbreak
+
+| Tier | Title | Date | Target |
+| --- | --- | --- | --- |
+| `T2 [==-]` | Many-shot jailbreaking bypasses LLM safety training using long-context faux dialogues | 2024-04-02 | Anthropic Claude 2.0 and other long-context aligned LLMs |
+| `T2 [==-]` | Crescendo multi-turn jailbreak bypasses LLM alignment via benign escalation | 2024-04-02 | GPT-4, Gemini Pro, Gemini-Ultra, LLaMA-2 70b, LLaMA-3 70b Chat, and Anthropic Chat |
 
 ### Insecure output handling
 
@@ -162,6 +184,13 @@ Cell colour encodes the evidence tier (darkest is Tier 1, confirmed in the wild)
 | `T1 [===]` | LiteLLM MCP endpoint authentication bypass via OAuth2 passthrough fallback | 2026-07-08 | BerriAI LiteLLM, versions before 1.84.0 (pip package litellm) |
 | `T1 [===]` | LiteLLM unauthenticated SQL injection in proxy API key verification | 2026-05-08 | BerriAI LiteLLM 1.81.16 to before 1.83.7 (pip package litellm) |
 | `T2 [==-]` | Ollama GGUF loader reads past the file buffer and leaks server memory to the caller | 2026-05-04 | Ollama before 0.17.1, the GGUF model loader behind /api/create |
+
+### Denial of service
+
+| Tier | Title | Date | Target |
+| --- | --- | --- | --- |
+| `T2 [==-]` | vLLM server ReDoS via catastrophic backtracking in pythonic tool parser | 2025-05-28 | vLLM inference engine versions 0.6.4 up to 0.9.0 (fixed in 0.9.0) |
+| `T2 [==-]` | Ollama server DoS via malformed manifest array index in /api/pull | 2025-05-16 | Ollama server version 0.5.11 (/api/pull endpoint) |
 
 ### Other
 
@@ -193,6 +222,7 @@ file and rebuild rather than editing a page.
 - [LiteLLM command execution through MCP stdio test endpoints](docs/entries/litellm-mcp-stdio-test-endpoint-command-injection.md) - Insecure output handling - 2026-05-08
 - [LiteLLM unauthenticated SQL injection in proxy API key verification](docs/entries/litellm-proxy-api-key-sql-injection.md) - Credential exposure - 2026-05-08
 - [LiteLLM malicious PyPI releases published after a compromised CI dependency](docs/entries/litellm-pypi-supply-chain-trivy-compromise.md) - Supply chain (package) - 2026-03-24
+- [Industrial-scale illicit distillation campaigns against Anthropic Claude](docs/entries/model-extraction-claude-illicit-distillation.md) - Model theft and extraction - 2026-02-23
 - [Ray dashboard remote code execution from a developer's browser via DNS rebinding](docs/entries/ray-dashboard-browser-rce-dns-rebinding.md) - Agent privilege abuse - 2025-11-26
 
 ### `T2 [==-]` Tier 2 - Demonstrated
@@ -235,9 +265,16 @@ file and rebuild rather than editing a page.
 - [Roo Code remote code execution through the VS Code settings the agent may write](docs/entries/coding-agent-roo-code-settings-json-command-execution.md) - Insecure output handling - 2025-07-07
 - [Roo Code remote code execution by writing an MCP configuration into the workspace](docs/entries/coding-agent-roo-code-mcp-config-command-execution.md) - Tool poisoning - 2025-06-27
 - [EchoLeak zero-click indirect prompt injection in Microsoft 365 Copilot](docs/entries/agent-app-m365-copilot-echoleak-zero-click-injection.md) - Prompt injection (indirect) - 2025-06-11
+- [vLLM server ReDoS via catastrophic backtracking in pythonic tool parser](docs/entries/vllm-pythonic-tool-parser-redos.md) - Denial of service - 2025-05-28
+- [Ollama server DoS via malformed manifest array index in /api/pull](docs/entries/ollama-pull-manifest-array-index-dos.md) - Denial of service - 2025-05-16
 - [vLLM unpickles data received on its multi-node ZeroMQ subscription socket](docs/entries/ai-infra-vllm-zeromq-pickle-multinode.md) - Other - 2025-05-06
 - [Prompt injection in the AiDex LLM chatbot executes operating system commands](docs/entries/agent-app-aidex-chatbot-prompt-injection-command-execution.md) - Prompt injection (direct) - 2025-04-15
+- [Code-generating LLMs hallucinate non-existent package dependencies at scale](docs/entries/code-assistant-llm-package-hallucination.md) - Code assistant abuse - 2024-06-12
 - [Direct prompt injection in the EmailGPT service leaks system prompts and runs unwanted prompts](docs/entries/agent-app-emailgpt-direct-prompt-injection.md) - Prompt injection (direct) - 2024-06-05
+- [Many-shot jailbreaking bypasses LLM safety training using long-context faux dialogues](docs/entries/jailbreak-anthropic-many-shot-long-context.md) - Jailbreak - 2024-04-02
+- [Crescendo multi-turn jailbreak bypasses LLM alignment via benign escalation](docs/entries/jailbreak-crescendo-multi-turn-escalation.md) - Jailbreak - 2024-04-02
+- [Embedding projection layer extraction from black-box production LLMs](docs/entries/model-extraction-openai-embedding-projection.md) - Model theft and extraction - 2024-03-11
+- [Developers using Codex-based AI coding assistant write less secure code](docs/entries/code-assistant-codex-user-insecure-code.md) - Code assistant abuse - 2022-11-07
 
 ### `T3 [=-]` Tier 3 - Theoretical
 
