@@ -1,0 +1,31 @@
+id: model-extraction-claude-illicit-distillation
+title: "Industrial-scale illicit distillation campaigns against Anthropic Claude"
+tier: 1
+attack_class: MODEL_THEFT_EXTRACTION
+target: "Anthropic Claude API and third-party cloud platforms"
+date: "2026-02-23"
+summary: >-
+  Anthropic disclosed that three AI laboratories (DeepSeek, Moonshot AI, and
+  MiniMax) conducted coordinated distillation campaigns against Claude using
+  roughly 24,000 fraudulent accounts routed through commercial proxy networks.
+  Across more than 16 million exchanges, the campaigns systematically elicited
+  agentic coding, tool-use, computer-use, and chain-of-thought reasoning
+  outputs in violation of terms of service and regional access controls.
+impact: >-
+  Anthropic's security disclosure confirms real-world exploitation against
+  production Claude endpoints, attributing over 150,000 exchanges to
+  DeepSeek, over 3.4 million to Moonshot AI, and over 13 million to MiniMax.
+  Only generated model outputs (not model weights) were obtained, enabling
+  competitors to train downstream models without retaining Claude's safety
+  guardrails. Class choice: MODEL_THEFT_EXTRACTION per the output-only
+  extraction rule.
+mitigation: >-
+  Deploy behavioral fingerprinting and classifiers to detect coordinated
+  distillation and chain-of-thought elicitation traffic, strengthen account
+  verification for educational and research tiers, and share abuse indicators
+  with cloud providers.
+sources:
+  - url: https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
+    kind: primary
+    title: "Detecting and preventing distillation attacks (Anthropic)"
+last_verified: "2026-12-09"
